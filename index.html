@@ -5,14 +5,705 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Landing page statis Ikatan Alumni MTs Negeri 4 Ciamis Angkatan 2007: wadah silaturahmi, kebersamaan, dan kontribusi alumni.">
 
-    <title>Alumni | MtsN 4 Ciamis</title>
+    <title>Ikatan Alumni MTs Negeri 4 Ciamis | Angkatan 2007</title>
 
     <!-- Stylesheets -->
     <link href="css/style.css" rel="stylesheet">
     <link href="css/responsive.css" rel="stylesheet">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section[id],
+        footer[id] {
+            scroll-margin-top: 96px;
+        }
+
+        /* Header */
+        .alumni-header .header-upper {
+            padding: 14px 0;
+            background: #ffffff;
+            border-bottom: 1px solid #f1e8f7;
+        }
+
+        .alumni-header .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            position: relative;
+        }
+
+        .alumni-header .logo-box {
+            float: none;
+            margin-top: 0;
+        }
+
+        .alumni-header .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alumni-header .brand-link img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .alumni-header .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .alumni-header .brand-text strong {
+            font-family: 'Comfortaa', cursive;
+            font-size: 19px;
+            font-weight: 700;
+            color: #39373a;
+        }
+
+        .alumni-header .brand-text small {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #7e7383;
+        }
+
+        .alumni-header .nav-outer {
+            float: none;
+        }
+
+        .alumni-header .nav-outer .menu-area {
+            float: none;
+            margin: 0;
+        }
+
+        .alumni-header .nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #eadcf5;
+            border-radius: 10px;
+            background: #faf5ff;
+            color: #6d3b83;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        @media (min-width: 992px) {
+            .alumni-header .nav-toggle {
+                display: none;
+            }
+
+            .alumni-header .main-menu .navbar-collapse {
+                display: flex !important;
+                justify-content: flex-end;
+            }
+
+            .alumni-header .main-menu .navigation {
+                display: flex;
+                align-items: center;
+                margin: 0;
+                padding: 0;
+            }
+
+            .alumni-header .main-menu .navigation > li {
+                float: none;
+                margin: 0 0 0 28px;
+            }
+
+            .alumni-header .main-menu .navigation > li:first-child {
+                margin-left: 0;
+            }
+
+            .alumni-header .main-menu .navigation > li > a {
+                font-size: 17px;
+                line-height: 26px;
+                padding: 8px 0;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .alumni-header .main-menu {
+                position: static;
+            }
+
+            .alumni-header .main-menu .navbar-collapse {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 100%;
+                margin-top: 12px;
+                padding: 8px 16px;
+                background: #ffffff;
+                border: 1px solid #f0e7f6;
+                border-radius: 14px;
+                box-shadow: 0 14px 35px rgba(98, 56, 120, 0.15);
+                z-index: 1000;
+            }
+
+            .alumni-header .main-menu .navigation {
+                display: block;
+                width: 100%;
+            }
+
+            .alumni-header .main-menu .navigation > li {
+                float: none;
+                margin: 0;
+                border-bottom: 1px solid #f5eef9;
+            }
+
+            .alumni-header .main-menu .navigation > li:last-child {
+                border-bottom: 0;
+            }
+
+            .alumni-header .main-menu .navigation > li > a {
+                display: block;
+                padding: 11px 4px;
+                font-size: 16px;
+            }
+        }
+
+        /* Hero */
+        .alumni-hero .inner-content {
+            padding: 70px 0 85px;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .alumni-hero .content-box {
+            flex: 1 1 auto;
+            max-width: 690px;
+        }
+
+        .alumni-hero .hero-eyebrow {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #f2e4fb;
+            color: #6d3b83;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .alumni-hero .content-box h1 {
+            font-size: 52px;
+            line-height: 62px;
+            margin-bottom: 24px;
+        }
+
+        .alumni-hero .content-box .text {
+            max-width: 620px;
+            font-size: 21px;
+            line-height: 34px;
+            margin-bottom: 36px;
+        }
+
+        .alumni-hero .content-box .btns-box {
+            max-width: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .alumni-hero .content-box .btns-box a.theme-btn {
+            margin: 0;
+            border: 3px solid #8cf18a;
+            background: #8cf18a;
+            color: #ffffff;
+            padding: 14px 38px;
+        }
+
+        .alumni-hero .content-box .btns-box a.theme-btn:hover {
+            border-color: #d785f4;
+            background: #d785f4;
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        .alumni-hero .content-box .btns-box a.theme-btn.btn-outline {
+            background: transparent;
+            border-color: #ca56fa;
+            color: #5b3a68;
+        }
+
+        .alumni-hero .content-box .btns-box a.theme-btn.btn-outline:hover {
+            background: #ca56fa;
+            border-color: #ca56fa;
+            color: #ffffff;
+        }
+
+        .alumni-hero .image-box {
+            display: block;
+            position: relative;
+            top: auto;
+            right: auto;
+            flex: 0 0 300px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .alumni-hero .image-box:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #f6ebff 0%, #e9d6fb 45%, #dcf9dc 100%);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .alumni-hero .image-box img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Tentang */
+        .alumni-about {
+            padding: 90px 0 80px;
+        }
+
+        .alumni-about .about-visual {
+            position: relative;
+            padding: 0 18px 22px 0;
+        }
+
+        .alumni-about .about-photo {
+            overflow: hidden;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 20px 45px rgba(110, 75, 130, 0.18);
+        }
+
+        .alumni-about .about-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .alumni-about .about-badge {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px 10px 12px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 25px rgba(110, 75, 130, 0.18);
+        }
+
+        .alumni-about .about-badge img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .alumni-about .about-badge span {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .alumni-about .about-badge strong {
+            font-size: 14px;
+            color: #39373a;
+        }
+
+        .alumni-about .about-badge small {
+            font-size: 12px;
+            color: #7e7383;
+        }
+
+        .alumni-about .about-copy .sec-title {
+            margin-bottom: 24px;
+        }
+
+        .alumni-about .about-copy .sec-title span {
+            margin-bottom: 12px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            color: #9a5ab8;
+        }
+
+        .alumni-about .about-copy .sec-title h2 {
+            font-size: 34px;
+            line-height: 46px;
+        }
+
+        .alumni-about .about-copy .lower-content .text p {
+            font-size: 17px;
+            line-height: 30px;
+            color: #6c6b6d;
+            margin-bottom: 16px;
+        }
+
+        .alumni-about .about-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .alumni-about .about-value {
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: #f7f0fc;
+            color: #6d3b83;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Sorotan Alumni */
+        .alumni-highlight {
+            padding: 70px 0 80px;
+            background: linear-gradient(180deg, #fbf7ff 0%, #ffffff 100%);
+        }
+
+        .alumni-highlight .inner-content {
+            margin-left: 0;
+        }
+
+        .alumni-highlight .content-box {
+            margin-left: 0;
+            margin-top: 0;
+        }
+
+        .alumni-highlight .content-box .sec-title-two {
+            margin-bottom: 20px;
+        }
+
+        .alumni-highlight .content-box .sec-title-two h2 {
+            font-size: 36px;
+            line-height: 48px;
+        }
+
+        .alumni-highlight .content-box .text {
+            font-size: 18px;
+            line-height: 30px;
+        }
+
+        .alumni-highlight .news-block-two .image-box {
+            border-radius: 14px;
+        }
+
+        .alumni-highlight .news-block-two .image-box img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .alumni-highlight .news-block-two .lower-content {
+            padding-top: 18px;
+        }
+
+        .alumni-highlight .news-block-two .lower-content h3 {
+            font-size: 20px;
+            line-height: 28px;
+            margin-bottom: 4px;
+            color: #39373a;
+        }
+
+        .alumni-highlight .news-block-two .lower-content .post-date {
+            font-size: 15px;
+        }
+
+        .alumni-highlight .owl-nav {
+            position: static;
+            display: block;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        /* Galeri */
+        .alumni-gallery {
+            padding: 90px 0 100px;
+        }
+
+        .alumni-gallery:before,
+        .alumni-gallery:after {
+            display: none;
+        }
+
+        .alumni-gallery .title-box {
+            margin-bottom: 42px;
+        }
+
+        .alumni-gallery .title-box .sec-title {
+            max-width: 640px;
+        }
+
+        .alumni-gallery .title-box .sec-title span {
+            margin-bottom: 12px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            color: #9a5ab8;
+        }
+
+        .alumni-gallery .title-box .sec-title h2 {
+            font-size: 36px;
+            line-height: 48px;
+        }
+
+        .alumni-gallery .title-box .right-content {
+            max-width: 380px;
+            margin-left: auto;
+            text-align: left;
+        }
+
+        .alumni-gallery .title-box .right-content .text {
+            margin-bottom: 0;
+            font-size: 16px;
+            line-height: 27px;
+            font-weight: 400;
+            color: #747374;
+            text-transform: none;
+        }
+
+        .alumni-gallery .gallery-item {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border-radius: 14px;
+            background: #f3f0f6;
+            box-shadow: 0 12px 30px rgba(120, 80, 140, 0.14);
+        }
+
+        .alumni-gallery .gallery-item img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: transform 500ms ease;
+        }
+
+        .alumni-gallery .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .alumni-gallery .gallery-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px 18px 14px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            background: linear-gradient(to top, rgba(30, 20, 40, 0.78), transparent);
+        }
+
+        /* Footer & Kontak */
+        .alumni-footer {
+            padding: 80px 0 0;
+        }
+
+        .alumni-footer:before {
+            display: none;
+        }
+
+        .alumni-footer .widget-content {
+            padding-bottom: 55px;
+        }
+
+        .alumni-footer .widget-title {
+            margin-bottom: 22px;
+            font-size: 20px;
+        }
+
+        .alumni-footer .logo-widget .footer-logo {
+            margin-bottom: 18px;
+        }
+
+        .alumni-footer .logo-widget .footer-logo img {
+            width: 72px;
+            height: 72px;
+            padding: 6px;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(80, 110, 80, 0.12);
+        }
+
+        .alumni-footer .logo-widget .text {
+            margin-bottom: 0;
+            font-size: 16px;
+            line-height: 28px;
+            color: #3f5140;
+        }
+
+        .alumni-footer .link-widget .links li a {
+            font-size: 17px;
+            line-height: 28px;
+            color: #3f5140;
+        }
+
+        .alumni-footer .contact-widget .contact-list li {
+            margin-bottom: 14px;
+            font-size: 16px;
+            line-height: 27px;
+            color: #3f5140;
+        }
+
+        .alumni-footer .contact-widget .contact-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .alumni-footer .contact-widget .contact-list li strong {
+            color: #2f3e30;
+        }
+
+        .alumni-footer .footer-bottom {
+            padding: 18px 0 24px;
+            border-top: 1px solid rgba(63, 81, 64, 0.15);
+        }
+
+        .alumni-footer .footer-bottom .copyright {
+            font-size: 15px;
+        }
+
+        @media (max-width: 991.98px) {
+            .alumni-hero .inner-content {
+                flex-direction: column;
+                padding: 45px 0 65px;
+                gap: 34px;
+            }
+
+            .alumni-hero .content-box {
+                max-width: 100%;
+                text-align: center;
+            }
+
+            .alumni-hero .content-box .text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .alumni-hero .content-box .btns-box {
+                justify-content: center;
+            }
+
+            .alumni-hero .image-box {
+                flex-basis: 220px;
+                max-width: 220px;
+            }
+
+            .alumni-hero .image-box:before {
+                width: 220px;
+                height: 220px;
+            }
+
+            .alumni-hero .content-box h1 {
+                font-size: 40px;
+                line-height: 50px;
+            }
+
+            .alumni-about,
+            .alumni-highlight,
+            .alumni-gallery {
+                padding: 60px 0;
+            }
+
+            .alumni-about .about-visual {
+                margin-bottom: 42px;
+            }
+
+            .alumni-gallery .title-box .right-content {
+                max-width: 100%;
+                margin-left: 0;
+                margin-top: 14px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .alumni-header .brand-link img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .alumni-header .brand-text strong {
+                font-size: 16px;
+            }
+
+            .alumni-header .brand-text small {
+                font-size: 11px;
+            }
+
+            .alumni-hero .content-box h1 {
+                font-size: 34px;
+                line-height: 44px;
+            }
+
+            .alumni-hero .content-box .text {
+                font-size: 17px;
+                line-height: 29px;
+                margin-bottom: 28px;
+            }
+
+            .alumni-hero .content-box .btns-box a.theme-btn {
+                padding: 12px 26px;
+                font-size: 17px;
+            }
+
+            .alumni-about .about-copy .sec-title h2,
+            .alumni-highlight .content-box .sec-title-two h2,
+            .alumni-gallery .title-box .sec-title h2 {
+                font-size: 28px;
+                line-height: 38px;
+            }
+
+            .alumni-highlight .news-block-two .image-box img {
+                height: 230px;
+            }
+
+            .alumni-gallery .gallery-item img {
+                height: 210px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .alumni-header .brand-text small {
+                display: none;
+            }
+
+            .alumni-hero .image-box {
+                flex-basis: 180px;
+                max-width: 180px;
+            }
+
+            .alumni-hero .image-box:before {
+                width: 180px;
+                height: 180px;
+            }
+
+            .alumni-about .about-badge {
+                right: 8px;
+                bottom: 8px;
+            }
+        }
+    </style>
 </head>
 
 <!-- page wrapper -->
@@ -24,8 +715,48 @@
     <div class="preloader"></div>
     <!-- /.preloader -->
 
+    <!-- main-header -->
+    <header class="main-header alumni-header">
+        <div class="header-upper">
+            <div class="container">
+                <div class="header-inner clearfix">
+                    <div class="logo-box">
+                        <a href="#beranda" class="brand-link" aria-label="Beranda Ikatan Alumni MTs Negeri 4 Ciamis">
+                            <img src="images/logo_mtsn4cms.png" alt="Logo MTs Negeri 4 Ciamis" width="58" height="58">
+                            <span class="brand-text">
+                                <strong>Ikatan Alumni</strong>
+                                <small>MTs Negeri 4 Ciamis &middot; Angkatan 2007</small>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="nav-outer clearfix">
+                        <div class="menu-area">
+                            <nav class="main-menu navbar-expand-lg" aria-label="Navigasi utama">
+                                <button class="navbar-toggler nav-toggle" type="button" data-toggle="collapse"
+                                    data-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false"
+                                    aria-label="Buka menu navigasi">
+                                    <span aria-hidden="true">&#9776;</span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="menuUtama">
+                                    <ul class="navigation navbar-nav">
+                                        <li class="current"><a href="#beranda">Beranda</a></li>
+                                        <li><a href="#tentang">Tentang</a></li>
+                                        <li><a href="#alumnus">Alumni</a></li>
+                                        <li><a href="#galeri">Galeri</a></li>
+                                        <li><a href="#kontak">Kontak</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- main-header end -->
+
     <!-- banner-section -->
-    <section class="banner-section">
+    <section id="beranda" class="banner-section alumni-hero">
         <div class="anim-icons">
             <div class="icon icon-1 rotate-me"></div>
             <div class="icon icon-2"></div>
@@ -34,45 +765,133 @@
         <div class="container">
             <div class="inner-content">
                 <div class="content-box">
+                    <span class="hero-eyebrow wow slideInUp" data-wow-delay="00ms" data-wow-duration="1000ms">Angkatan
+                        2007</span>
                     <div class="banner-heading wow slideInUp" data-wow-delay="00ms" data-wow-duration="1500ms">
                         <h1>Ikatan Alumni MTs Negeri 4 Ciamis</h1>
                     </div>
-                    <div class="text wow slideInUp" data-wow-delay="200ms" data-wow-duration="1500ms">Wadah silaturahmi
-                        bagi seluruh alumni 2007 yang pernah mengenyam pendidikan di MTs Negeri 4 Ciamis.
+                    <div class="text wow slideInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                        Wadah silaturahmi, kebersamaan, dan kontribusi bagi seluruh alumni angkatan 2007 yang pernah
+                        mengenyam pendidikan di MTs Negeri 4 Ciamis.
                     </div>
                     <div class="btns-box clearfix wow slideInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
                         <a href="#alumnus" class="theme-btn">Lihat Alumni</a>
+                        <a href="#kontak" class="theme-btn btn-outline">Hubungi Admin</a>
                     </div>
                 </div>
-                <div class="image-box float-bob-y mr-5">
-                    <figure class="image"><img src="images/logo_mtsn4cms.png" alt="Logo MTs Negeri 4 Ciamis"></figure>
+                <div class="image-box float-bob-y">
+                    <figure class="image">
+                        <img src="images/logo_mtsn4cms.png" alt="Logo resmi MTs Negeri 4 Ciamis" width="500"
+                            height="500">
+                    </figure>
                 </div>
             </div>
         </div>
     </section>
     <!-- banner-section end -->
 
-    <!-- news-style-three -->
-    <section id="alumnus" class="news-style-three">
+    <!-- about-section -->
+    <section id="tentang" class="about-section alumni-about">
         <div class="container">
-            <div class="row">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <div class="about-visual wow fadeInLeft" data-wow-delay="00ms" data-wow-duration="1200ms">
+                        <figure class="about-photo">
+                            <img src="images/view_mtsn.png"
+                                alt="Gedung MTs Negeri 4 Ciamis di Jalan Raya Buniseuri, Cipaku, Ciamis" width="900"
+                                height="400">
+                        </figure>
+                        <div class="about-badge">
+                            <img src="images/ikhlas_beramal.png" alt="Lambang Ikhlas Beramal MTs Negeri 4 Ciamis"
+                                width="44" height="44">
+                            <span>
+                                <strong>Angkatan 2007</strong>
+                                <small>Ikhlas Beramal</small>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <div class="inner-content about-copy">
+                        <div class="sec-title wow slideInUp" data-wow-delay="00ms" data-wow-duration="1200ms">
+                            <span>Tentang Kami</span>
+                            <h2>Menjaga Silaturahmi, Berkontribusi untuk Almamater</h2>
+                        </div>
+                        <div class="lower-content wow slideInUp" data-wow-delay="150ms" data-wow-duration="1200ms">
+                            <div class="text">
+                                <p>
+                                    Ikatan Alumni MTs Negeri 4 Ciamis Angkatan 2007 adalah wadah persaudaraan bagi
+                                    para alumni yang menempuh pendidikan di MTs Negeri 4 Ciamis dan lulus pada tahun
+                                    2007.
+                                </p>
+                                <p>
+                                    Melalui ikatan ini, kami berupaya menjaga hubungan baik antaralumni, saling
+                                    mendukung dalam kebaikan, serta memberikan kontribusi positif bagi almamater dan
+                                    masyarakat.
+                                </p>
+                            </div>
+                            <div class="about-values">
+                                <span class="about-value">Silaturahmi</span>
+                                <span class="about-value">Kebersamaan</span>
+                                <span class="about-value">Kontribusi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- about-section end -->
+
+    <!-- news-style-three -->
+    <section id="alumnus" class="news-style-three alumni-highlight">
+        <div class="container">
+            <div class="row align-items-center">
                 <div class="col-lg-7 col-md-12 col-sm-12 inner-column">
                     <div class="inner-content">
                         <div class="two-column-carousel owl-carousel nav-style-three">
                             <div class="news-block-two">
-                                <figure class="image-box"><a href="#alumnus"><img src="images/buluk.png"
-                                            alt=""></a></figure>
+                                <figure class="image-box">
+                                    <img src="images/buluk.png"
+                                        alt="Foto alumni Angkatan 2007 MTs Negeri 4 Ciamis" width="320" height="240"
+                                        loading="lazy">
+                                </figure>
                                 <div class="lower-content">
-                                    <h3><a href="#alumnus">Dian Damara</a></h3>
-                                    <div class="post-date">12 february 1985</div>
+                                    <h3>Silaturahmi Angkatan 2007</h3>
+                                    <div class="post-date">Komunitas Alumni</div>
                                 </div>
                             </div>
                             <div class="news-block-two">
-                                <figure class="image-box"><a href="#alumnus"><img src="images/buluk.png"
-                                            alt=""></a></figure>
+                                <figure class="image-box">
+                                    <img src="images/buluk.png"
+                                        alt="Dokumentasi kebersamaan alumni Angkatan 2007 MTs Negeri 4 Ciamis"
+                                        width="320" height="240" loading="lazy">
+                                </figure>
                                 <div class="lower-content">
-                                    <h3><a href="#alumnus">Dian Damara</a></h3>
-                                    <div class="post-date">12 february 1985</div>
+                                    <h3>Kebersamaan Alumni</h3>
+                                    <div class="post-date">Angkatan 2007</div>
+                                </div>
+                            </div>
+                            <div class="news-block-two">
+                                <figure class="image-box">
+                                    <img src="images/buluk.png"
+                                        alt="Foto perwakilan alumni MTs Negeri 4 Ciamis Angkatan 2007" width="320"
+                                        height="240" loading="lazy">
+                                </figure>
+                                <div class="lower-content">
+                                    <h3>Kontribusi untuk Almamater</h3>
+                                    <div class="post-date">Angkatan 2007</div>
+                                </div>
+                            </div>
+                            <div class="news-block-two">
+                                <figure class="image-box">
+                                    <img src="images/buluk.png"
+                                        alt="Potret alumni MTs Negeri 4 Ciamis Angkatan 2007" width="320" height="240"
+                                        loading="lazy">
+                                </figure>
+                                <div class="lower-content">
+                                    <h3>Semangat Berbagi</h3>
+                                    <div class="post-date">Angkatan 2007</div>
                                 </div>
                             </div>
                         </div>
@@ -81,11 +900,11 @@
                 <div class="col-lg-5 col-md-12 col-sm-12 content-column">
                     <div class="content-box">
                         <div class="sec-title-two wow slideInUp" data-wow-delay="00ms" data-wow-duration="1500ms">
-                            <h2>Alumnus</h2>
+                            <h2>Sorotan Alumni</h2>
                         </div>
                         <div class="text wow slideInUp" data-wow-delay="100ms" data-wow-duration="1500ms">
-                            Kami berkomitmen untuk menjaga tali persaudaraan, mengembangkan potensi
-                            alumni, serta berkontribusi bagi kemajuan almamater.
+                            Kami berkomitmen untuk menjaga tali persaudaraan, mengembangkan potensi alumni, serta
+                            berkontribusi bagi kemajuan almamater.
                         </div>
                     </div>
                 </div>
@@ -94,28 +913,151 @@
     </section>
     <!-- news-style-three end -->
 
+    <!-- gallery-section -->
+    <section id="galeri" class="gallery-section alumni-gallery">
+        <div class="container">
+            <div class="title-box row align-items-end">
+                <div class="col-lg-7 col-md-12 col-sm-12">
+                    <div class="sec-title wow slideInUp" data-wow-delay="00ms" data-wow-duration="1200ms">
+                        <span>Galeri</span>
+                        <h2>Momen &amp; Kenangan</h2>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-12 col-sm-12">
+                    <div class="right-content wow slideInUp" data-wow-delay="100ms" data-wow-duration="1200ms">
+                        <div class="text">
+                            Dokumentasi kegiatan dan kebersamaan Ikatan Alumni MTs Negeri 4 Ciamis Angkatan 2007.
+                            Klik foto untuk melihatnya dalam ukuran penuh.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="images/gallery/gallery-1.jpg" class="gallery-item" data-fancybox="galeri"
+                        data-caption="Dokumentasi kegiatan alumni Angkatan 2007 - foto 1">
+                        <img src="images/gallery/gallery-1.jpg"
+                            alt="Dokumentasi kegiatan alumni Angkatan 2007 MTs Negeri 4 Ciamis, foto 1" width="1170"
+                            height="602" loading="lazy">
+                        <span class="gallery-caption">Dokumentasi Alumni 1</span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="images/gallery/gallery-2.jpg" class="gallery-item" data-fancybox="galeri"
+                        data-caption="Dokumentasi kegiatan alumni Angkatan 2007 - foto 2">
+                        <img src="images/gallery/gallery-2.jpg"
+                            alt="Dokumentasi kegiatan alumni Angkatan 2007 MTs Negeri 4 Ciamis, foto 2" width="1170"
+                            height="602" loading="lazy">
+                        <span class="gallery-caption">Dokumentasi Alumni 2</span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="images/gallery/gallery-3.jpg" class="gallery-item" data-fancybox="galeri"
+                        data-caption="Dokumentasi kegiatan alumni Angkatan 2007 - foto 3">
+                        <img src="images/gallery/gallery-3.jpg"
+                            alt="Dokumentasi kegiatan alumni Angkatan 2007 MTs Negeri 4 Ciamis, foto 3" width="1170"
+                            height="602" loading="lazy">
+                        <span class="gallery-caption">Dokumentasi Alumni 3</span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="images/gallery/gallery-4.jpg" class="gallery-item" data-fancybox="galeri"
+                        data-caption="Kebersamaan alumni Angkatan 2007 - foto 4">
+                        <img src="images/gallery/gallery-4.jpg"
+                            alt="Kebersamaan alumni Angkatan 2007 MTs Negeri 4 Ciamis, foto 4" width="480" height="528"
+                            loading="lazy">
+                        <span class="gallery-caption">Kebersamaan Alumni 4</span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="images/gallery/gallery-5.jpg" class="gallery-item" data-fancybox="galeri"
+                        data-caption="Kebersamaan alumni Angkatan 2007 - foto 5">
+                        <img src="images/gallery/gallery-5.jpg"
+                            alt="Kebersamaan alumni Angkatan 2007 MTs Negeri 4 Ciamis, foto 5" width="480" height="528"
+                            loading="lazy">
+                        <span class="gallery-caption">Kebersamaan Alumni 5</span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a href="images/gallery/gallery-6.jpg" class="gallery-item" data-fancybox="galeri"
+                        data-caption="Kegiatan alumni Angkatan 2007 - foto 6">
+                        <img src="images/gallery/gallery-6.jpg"
+                            alt="Kegiatan alumni Angkatan 2007 MTs Negeri 4 Ciamis, foto 6" width="480" height="528"
+                            loading="lazy">
+                        <span class="gallery-caption">Kegiatan Alumni 6</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- gallery-section end -->
+
     <!-- main-footer -->
-    <footer class="main-footer footer-style-two" style="background-image: url(images/background/footer-bg-2.png);">
+    <footer id="kontak" class="main-footer footer-style-two alumni-footer"
+        style="background-image: url('images/background/footer-bg-2.png');">
         <div class="container">
             <div class="widget-content">
                 <div class="row">
-
+                    <div class="col-lg-5 col-md-12 col-sm-12">
+                        <div class="logo-widget">
+                            <div class="footer-logo">
+                                <img src="images/logo_mtsn4cms.png" alt="Logo MTs Negeri 4 Ciamis" width="72"
+                                    height="72" loading="lazy">
+                            </div>
+                            <div class="widget-title">Ikatan Alumni MTs Negeri 4 Ciamis</div>
+                            <div class="text">
+                                Wadah silaturahmi alumni Angkatan 2007 MTs Negeri 4 Ciamis untuk saling mendukung dan
+                                berkontribusi bagi almamater.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <div class="link-widget">
+                            <div class="widget-title">Navigasi</div>
+                            <ul class="links">
+                                <li><a href="#beranda">Beranda</a></li>
+                                <li><a href="#tentang">Tentang</a></li>
+                                <li><a href="#alumnus">Alumni</a></li>
+                                <li><a href="#galeri">Galeri</a></li>
+                                <li><a href="#kontak">Kontak</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="contact-widget">
+                            <div class="widget-title">Hubungi Admin</div>
+                            <ul class="contact-list">
+                                <li>
+                                    <strong>Alamat:</strong><br>
+                                    Jl. Raya Buniseuri No. 17, Cipaku, Kabupaten Ciamis, Jawa Barat
+                                </li>
+                                <li>
+                                    <strong>Komunitas:</strong><br>
+                                    Grup WhatsApp Ikatan Alumni Angkatan 2007
+                                </li>
+                                <li>
+                                    <strong>Pengurus:</strong><br>
+                                    Admin Ikatan Alumni 2007 MTs Negeri 4 Ciamis
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="footer-bottom centred">
             <div class="container">
-                <div class="copyright">Copyrights &copy; 2024 <a href="#">Ikatan Alumni 2007</a></div>
+                <div class="copyright">Copyrights &copy; 2026 <a href="#beranda">Ikatan Alumni 2007</a> &middot; MTs
+                    Negeri 4 Ciamis</div>
             </div>
         </div>
     </footer>
     <!-- main-footer end -->
 
     <!--Scroll to top-->
-    <button class="scroll-top scroll-to-target" data-target="html">
-        <span class="fa fa-arrow-up"></span>
+    <button class="scroll-top scroll-to-target" data-target="html" aria-label="Kembali ke atas">
+        <span class="fa fa-arrow-up" aria-hidden="true"></span>
     </button>
-
 
 
     <!-- jequery plugins -->
