@@ -1322,8 +1322,8 @@
                     loading: 'lazy'
                 });
                 const $lower = $('<div class="lower-content"></div>');
-                const $title = $('<h3></h3>').html(nama);
-                const $date = $('<div class="post-date"></div>').html(detail || 'Angkatan 2007');
+                const $title = $('<h3></h3>').text(nama);
+                const $date = $('<div class="post-date"></div>').text(detail || 'Angkatan 2007');
 
                 $figure.append($img);
                 $lower.append($title, $date);
