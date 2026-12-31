@@ -1083,6 +1083,236 @@
     <!-- main-js -->
     <script src="js/script.js"></script>
 
+    <!-- Google Sheets alumni loader -->
+    <script>
+        (function () {
+            'use strict';
+
+            const SHEET_CSV_URL = 'GANTI_DENGAN_URL_CSV_GOOGLE_SHEETS';
+            const FALLBACK_FOTO = 'images/buluk.png';
+
+            if (!SHEET_CSV_URL || SHEET_CSV_URL === 'GANTI_DENGAN_URL_CSV_GOOGLE_SHEETS') {
+                return;
+            }
+
+            if (!window.fetch || !window.jQuery) {
+                return;
+            }
+
+            const $ = window.jQuery;
+
+            function escapeHtml(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function parseCsv(text) {
+                const rows = [];
+                let row = [];
+                let field = '';
+                let inQuotes = false;
+                const source = String(text || '').replace(/^\uFEFF/, '');
+
+                for (let i = 0; i < source.length; i++) {
+                    const char = source[i];
+
+                    if (inQuotes) {
+                        if (char === '"') {
+                            if (source[i + 1] === '"') {
+                                field += '"';
+                                i++;
+                            } else {
+                                inQuotes = false;
+                            }
+                        } else {
+                            field += char;
+                        }
+                    } else if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(field);
+                        field = '';
+                    } else if (char === '\r' || char === '\n') {
+                        if (char === '\r' && source[i + 1] === '\n') {
+                            i++;
+                        }
+                        row.push(field);
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += char;
+                    }
+                }
+
+                if (field !== '' || row.length > 0) {
+                    row.push(field);
+                    rows.push(row);
+                }
+
+                return rows.filter(function (cells) {
+                    return cells.some(function (cell) {
+                        return String(cell).trim() !== '';
+                    });
+                });
+            }
+
+            function getSafeFotoUrl(value) {
+                const url = String(value || '').trim();
+
+                if (!url) {
+                    return FALLBACK_FOTO;
+                }
+
+                if (/^https?:\/\//i.test(url) || /^\/\//.test(url)) {
+                    return url;
+                }
+
+                if (/^[^:]+$/.test(url)) {
+                    return url;
+                }
+
+                return FALLBACK_FOTO;
+            }
+
+            function buildAlumniCard(item) {
+                const nama = escapeHtml(item.nama);
+                const detail = [item.tanggal_lahir, item.profesi, item.kota]
+                    .filter(function (part) { return part !== ''; })
+                    .map(escapeHtml)
+                    .join(' &middot; ');
+
+                const $card = $('<div class="news-block-two"></div>');
+                const $figure = $('<figure class="image-box"></figure>');
+                const $img = $(document.createElement('img')).attr({
+                    src: getSafeFotoUrl(item.foto_url),
+                    alt: 'Foto ' + item.nama + ', alumni MTs Negeri 4 Ciamis Angkatan 2007',
+                    width: 320,
+                    height: 240,
+                    loading: 'lazy'
+                });
+                const $lower = $('<div class="lower-content"></div>');
+                const $title = $('<h3></h3>').html(nama);
+                const $date = $('<div class="post-date"></div>').html(detail || 'Angkatan 2007');
+
+                $figure.append($img);
+                $lower.append($title, $date);
+                $card.append($figure, $lower);
+
+                return $card;
+            }
+
+            function renderAlumni($carousel, alumni) {
+                const $cards = alumni.map(buildAlumniCard);
+
+                if ($carousel.data('owl.carousel')) {
+                    $carousel.trigger('destroy.owl.carousel');
+                }
+
+                $carousel.removeClass('owl-loaded owl-drag owl-hidden');
+                $carousel.empty().append($cards);
+
+                $carousel.owlCarousel({
+                    loop: alumni.length > 2,
+                    margin: 30,
+                    nav: true,
+                    autoplay: 5000,
+                    smartSpeed: 500,
+                    navText: ['<span class="fa fa-arrow-left"></span>', '<span class="fa fa-arrow-right"></span>'],
+                    responsive: {
+                        0: {
+                            items: 1
+                        },
+                        768: {
+                            items: 2
+                        }
+                    }
+                });
+            }
+
+            function loadAlumni() {
+                const $carousel = $('#alumnus .owl-carousel');
+                if (!$carousel.length) {
+                    return;
+                }
+
+                fetch(SHEET_CSV_URL, { cache: 'no-store' })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('HTTP ' + response.status);
+                        }
+                        return response.text();
+                    })
+                    .then(function (csvText) {
+                        const rows = parseCsv(csvText);
+                        if (rows.length < 2) {
+                            return;
+                        }
+
+                        const header = rows.shift().map(function (cell) {
+                            return String(cell).trim().toLowerCase();
+                        });
+
+                        const columns = {
+                            nama: header.indexOf('nama'),
+                            tanggal_lahir: header.indexOf('tanggal_lahir'),
+                            profesi: header.indexOf('profesi'),
+                            kota: header.indexOf('kota'),
+                            foto_url: header.indexOf('foto_url'),
+                            tampil: header.indexOf('tampil')
+                        };
+
+                        if (columns.nama === -1) {
+                            return;
+                        }
+
+                        const alumni = [];
+
+                        rows.forEach(function (row) {
+                            function getValue(index) {
+                                return index >= 0 && typeof row[index] === 'string' ? row[index].trim() : '';
+                            }
+
+                            const nama = getValue(columns.nama);
+                            if (!nama) {
+                                return;
+                            }
+
+                            const tampil = getValue(columns.tampil);
+                            if (tampil !== '' && tampil.toUpperCase() !== 'YA') {
+                                return;
+                            }
+
+                            alumni.push({
+                                nama: nama,
+                                tanggal_lahir: getValue(columns.tanggal_lahir),
+                                profesi: getValue(columns.profesi),
+                                kota: getValue(columns.kota),
+                                foto_url: getValue(columns.foto_url)
+                            });
+                        });
+
+                        if (!alumni.length) {
+                            return;
+                        }
+
+                        renderAlumni($carousel, alumni);
+                    })
+                    .catch(function (error) {
+                        if (window.console && console.warn) {
+                            console.warn('Gagal memuat data alumni dari Google Sheets; kartu bawaan tetap ditampilkan.', error);
+                        }
+                    });
+            }
+
+            loadAlumni();
+        })();
+    </script>
+
 </body><!-- End of .page_wrapper -->
 
 </html>
