@@ -134,6 +134,59 @@
         }
 
         @media (max-width: 991.98px) {
+            .alumni-header .header-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .alumni-header .logo-box {
+                flex: 1 1 auto;
+                min-width: 0;
+                margin: 0;
+                text-align: left;
+            }
+
+            .alumni-header .brand-link {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                min-width: 0;
+                gap: 10px;
+            }
+
+            .alumni-header .brand-link img {
+                flex: 0 0 auto;
+            }
+
+            .alumni-header .brand-text {
+                flex: 1;
+                min-width: 0;
+                text-align: left;
+            }
+
+            .alumni-header .brand-text strong,
+            .alumni-header .brand-text small {
+                display: block;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .alumni-header .nav-outer {
+                flex: 0 0 auto;
+                width: auto;
+                float: none;
+                margin-left: auto;
+            }
+
+            .alumni-header .nav-outer .menu-area {
+                margin: 0;
+            }
+
             .alumni-header .main-menu {
                 position: static;
             }
@@ -641,14 +694,23 @@
             .alumni-header .brand-link img {
                 width: 48px;
                 height: 48px;
+                flex: 0 0 auto;
             }
 
             .alumni-header .brand-text strong {
-                font-size: 16px;
+                font-size: 15px;
+                line-height: 1.3;
+                white-space: nowrap;
             }
 
             .alumni-header .brand-text small {
                 font-size: 11px;
+                line-height: 1.3;
+                white-space: nowrap;
+            }
+
+            .alumni-header .brand-year-prefix {
+                display: none;
             }
 
             .alumni-hero .content-box h1 {
@@ -684,8 +746,28 @@
         }
 
         @media (max-width: 420px) {
+            .alumni-header .header-inner {
+                gap: 8px;
+            }
+
+            .alumni-header .brand-link {
+                gap: 8px;
+            }
+
+            .alumni-header .brand-link img {
+                width: 44px;
+                height: 44px;
+            }
+
             .alumni-header .brand-text small {
-                display: none;
+                display: block;
+            }
+
+            .alumni-header .nav-toggle {
+                flex: 0 0 auto;
+                width: 42px;
+                height: 42px;
+                font-size: 20px;
             }
 
             .alumni-hero .image-box {
@@ -732,7 +814,7 @@
                             <img src="images/logo_mtsn4cms.png" alt="Logo MTs Negeri 4 Ciamis" width="58" height="58">
                             <span class="brand-text">
                                 <strong>Ikatan Alumni</strong>
-                                <small>MTs Negeri 4 Ciamis &middot; Angkatan 2007</small>
+                                <small>MTs Negeri 4 Ciamis &middot; <span class="brand-year-prefix">Angkatan </span>2007</small>
                             </span>
                         </a>
                     </div>
