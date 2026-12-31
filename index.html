@@ -1181,7 +1181,7 @@
 
             function buildAlumniCard(item) {
                 const nama = escapeHtml(item.nama);
-                const detail = [item.tanggal_lahir, item.profesi, item.kota]
+                const detail = [item.tanggal_lahir, item.kelas || item.profesi, item.kota]
                     .filter(function (part) { return part !== ''; })
                     .map(escapeHtml)
                     .join(' &middot; ');
@@ -1260,6 +1260,7 @@
                         const columns = {
                             nama: header.indexOf('nama'),
                             tanggal_lahir: header.indexOf('tanggal_lahir'),
+                            kelas: header.indexOf('kelas'),
                             profesi: header.indexOf('profesi'),
                             kota: header.indexOf('kota'),
                             foto_url: header.indexOf('foto_url'),
@@ -1290,6 +1291,7 @@
                             alumni.push({
                                 nama: nama,
                                 tanggal_lahir: getValue(columns.tanggal_lahir),
+                                kelas: getValue(columns.kelas),
                                 profesi: getValue(columns.profesi),
                                 kota: getValue(columns.kota),
                                 foto_url: getValue(columns.foto_url)
