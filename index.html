@@ -807,6 +807,28 @@
                 bottom: 8px;
             }
         }
+            /* Fix warna dropdown menu mobile agar tidak tertimpa background hitam style.css */
+        @media (max-width: 991.98px) {
+            .main-menu .navbar-collapse .navigation,
+            .main-menu .navbar-collapse .navigation > li {
+                background: #ffffff !important;
+                border: none !important;
+                border-bottom: 1px solid #f1f5f9 !important;
+            }
+            .main-menu .navbar-collapse .navigation > li:last-child {
+                border-bottom: none !important;
+            }
+            .main-menu .navbar-collapse .navigation > li > a {
+                background: transparent !important;
+                color: #39373a !important;
+            }
+            .main-menu .navbar-collapse .navigation > li > a:hover,
+            .main-menu .navbar-collapse .navigation > li > a:focus,
+            .main-menu .navbar-collapse .navigation > li.current > a {
+                background: #f8f0ff !important;
+                color: #7e22ce !important;
+            }
+        }
     </style>
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website">
