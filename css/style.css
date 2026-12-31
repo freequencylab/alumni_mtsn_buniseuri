@@ -2286,7 +2286,7 @@ img{
   position: absolute;
   left: -250px;
   bottom: -270px;
-  background: url(../images/icons/news-shape-3.png);
+  /* [MISSING_ASSET] background: url(../images/icons/news-shape-3.png); */
   width: 15px;
   height: 15px;
   background-repeat: no-repeat;
@@ -2847,7 +2847,7 @@ img{
   position: absolute;
   left: -300px;
   bottom: 200px;
-  background: url(../images/icons/banner-shape-4.png);
+  /* [MISSING_ASSET] background: url(../images/icons/banner-shape-4.png); */
   width: 129px;
   height: 136px;
 }
@@ -2865,7 +2865,7 @@ img{
   position: absolute;
   right: -90px;
   bottom: 250px;
-  background: url(../images/icons/banner-shape-6.png);
+  /* [MISSING_ASSET] background: url(../images/icons/banner-shape-6.png); */
   width: 132px;
   height: 132px;
 }
@@ -2874,7 +2874,7 @@ img{
   position: absolute;
   right: -250px;
   bottom: 320px;
-  background: url(../images/icons/banner-shape-7.png);
+  /* [MISSING_ASSET] background: url(../images/icons/banner-shape-7.png); */
   width: 141px;
   height: 122px;
 }
@@ -3997,7 +3997,7 @@ img{
   position: absolute;
   right: -40px;
   bottom: -120px;
-  background: url(../images/icons/shape-19.png);
+  /* [MISSING_ASSET] background: url(../images/icons/shape-19.png); */
   width: 158px;
   height: 97px;
 }
