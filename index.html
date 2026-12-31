@@ -138,6 +138,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
+                position: relative;
                 width: 100%;
                 gap: 12px;
             }
@@ -177,6 +178,7 @@
             }
 
             .alumni-header .nav-outer {
+                position: static;
                 flex: 0 0 auto;
                 width: auto;
                 float: none;
@@ -184,6 +186,8 @@
             }
 
             .alumni-header .nav-outer .menu-area {
+                position: static;
+                float: none;
                 margin: 0;
             }
 
@@ -193,27 +197,33 @@
 
             .alumni-header .main-menu .navbar-collapse {
                 position: absolute;
+                top: 100%;
                 left: 0;
                 right: 0;
-                top: 100%;
+                width: 100%;
+                min-width: 220px;
                 margin-top: 12px;
-                padding: 8px 16px;
+                padding: 8px 14px;
                 background: #ffffff;
-                border: 1px solid #f0e7f6;
+                border: 1px solid #e9ddf3;
                 border-radius: 14px;
-                box-shadow: 0 14px 35px rgba(98, 56, 120, 0.15);
-                z-index: 1000;
+                box-shadow: 0 16px 38px rgba(57, 55, 58, 0.16);
+                overflow: visible;
+                z-index: 999;
             }
 
             .alumni-header .main-menu .navigation {
                 display: block;
                 width: 100%;
+                margin: 0;
+                padding: 0;
             }
 
             .alumni-header .main-menu .navigation > li {
                 float: none;
+                width: 100%;
                 margin: 0;
-                border-bottom: 1px solid #f5eef9;
+                border-bottom: 1px solid #f1e8f7;
             }
 
             .alumni-header .main-menu .navigation > li:last-child {
@@ -222,8 +232,20 @@
 
             .alumni-header .main-menu .navigation > li > a {
                 display: block;
-                padding: 11px 4px;
+                width: 100%;
+                padding: 13px 12px;
+                color: #39373a;
                 font-size: 16px;
+                line-height: 1.4;
+                white-space: normal;
+                overflow-wrap: break-word;
+                border-radius: 8px;
+            }
+
+            .alumni-header .main-menu .navigation > li > a:hover,
+            .alumni-header .main-menu .navigation > li.current > a {
+                color: #6d3b83;
+                background: #faf5ff;
             }
         }
 
